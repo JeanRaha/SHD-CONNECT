@@ -2,9 +2,13 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Household;
 use App\Models\Beneficiary;
+use App\Models\Household;
+use App\Models\Organization;
+use App\Models\OrganizationMembership;
+use App\Models\ResourceCategory;
+use App\Models\ResourceStock;
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -27,6 +31,7 @@ class DatabaseSeeder extends Seeder
             ['Coordinateur Démo', 'coordinator@demo.shd', 'coordinator'],
             ['Analyste Démo', 'analyst@demo.shd', 'analyst'],
             ['Auditeur Démo', 'auditor@demo.shd', 'auditor'],
+            ['Administrateur Organisation Démo', 'org.admin@demo.shd', 'organization_admin'],
             ['Superviseur Démo', 'supervisor@demo.shd', 'supervisor'],
             ['Administrateur Démo', 'admin@demo.shd', 'system_admin'],
         ];
@@ -73,5 +78,32 @@ class DatabaseSeeder extends Seeder
                 'reference' => 'SHD-B-'.str_pad((string) $demoBeneficiary->id, 10, '0', STR_PAD_LEFT),
             ]);
         }
+
+        $organization = Organization::firstOrCreate(
+            ['slug' => 'dream-tech-humanitaire-demo'],
+            [
+                'name' => 'Organisation Humanitaire Démo',
+                'code' => 'ORG-DEMO-001',
+                'type' => 'humanitarian',
+                'country' => 'RDC',
+                'status' => 'verified',
+                'verification_notes' => 'Fictive — utilisée uniquement pour la démonstration.',
+            ],
+        );
+
+        $orgAdmin = User::where('email', 'org.admin@demo.shd')->firstOrFail();
+        OrganizationMembership::updateOrCreate(
+            ['organization_id' => $organization->id, 'user_id' => $orgAdmin->id],
+            ['role' => 'organization_admin', 'status' => 'active', 'joined_at' => now()],
+        );
+
+        $category = ResourceCategory::firstOrCreate(
+            ['organization_id' => $organization->id, 'name' => 'Kit alimentaire fictif'],
+            ['unit' => 'kits'],
+        );
+        ResourceStock::firstOrCreate(
+            ['organization_id' => $organization->id, 'resource_category_id' => $category->id, 'location' => 'Dépôt fictif Goma'],
+            ['quantity' => 25],
+        );
     }
 }

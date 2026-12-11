@@ -1,8 +1,11 @@
 <?php
+
 namespace App\Models;
+
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+
 class Beneficiary extends Model
 {
     protected $fillable = [
@@ -26,6 +29,7 @@ class Beneficiary extends Model
         'verified_at',
         'verified_by',
     ];
+
     protected function casts(): array
     {
         return [
@@ -35,14 +39,17 @@ class Beneficiary extends Model
             'verified_at' => 'datetime',
         ];
     }
+
     public function household(): BelongsTo
     {
         return $this->belongsTo(Household::class);
     }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
+
     public function registrar(): BelongsTo
     {
         return $this->belongsTo(User::class, 'registered_by');

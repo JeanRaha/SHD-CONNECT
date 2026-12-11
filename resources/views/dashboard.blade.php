@@ -1,5 +1,8 @@
 <x-layouts::app :title="__('SHD-CONNECT')">
     <div class="space-y-6">
+        <div class="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-semibold text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+            Données de démonstration — toutes les identités et situations affichées sont fictives.
+        </div>
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
                 <p class="text-sm font-medium text-blue-700 dark:text-blue-400">SHD CONNECT</p>

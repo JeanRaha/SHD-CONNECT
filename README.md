@@ -29,6 +29,7 @@ After `php artisan db:seed`, use:
 | System admin | admin@demo.shd | demo-shd-2026 |
 | Analyst | analyst@demo.shd | demo-shd-2026 |
 | Auditor | auditor@demo.shd | demo-shd-2026 |
+| Organization admin | org.admin@demo.shd | demo-shd-2026 |
 
 These accounts contain explicitly fictional demonstration data only.
 
@@ -46,6 +47,20 @@ Controllers use Form validation, Eloquent relationships, and Laravel Policies. P
 ## Main routes
 
 `/dashboard`, `/dashboard/households`, `/dashboard/beneficiaries`, `/dashboard/displacements`, `/dashboard/emergency-reports`, and `/dashboard/interventions`.
+
+## Extended SaaS modules
+
+- `/dashboard/organizations`: organization registry and membership foundation.
+- `/dashboard/needs`: declared, evaluated and verified needs, plus consent records.
+- `/dashboard/referrals`: explicit organization-to-organization referrals.
+- `/dashboard/resources`: stock, entries, exits, transfers and distributions.
+- `/dashboard/map`: aggregated demonstration-only territorial view.
+- `/dashboard/audit`: sensitive action audit trail.
+- `/dashboard/reports`: period, zone and category reports.
+
+Full interoperability, SMS/USSD, Flutter, production PostGIS, legal contracts and real organization
+isolation require partner validation and deployment configuration. These modules must not be
+presented as production integrations.
 
 ## Verification
 

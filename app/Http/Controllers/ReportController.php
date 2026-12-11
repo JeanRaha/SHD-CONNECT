@@ -2,10 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\EmergencyReport;
-use App\Models\Intervention;
-use App\Models\Household;
 use App\Models\Beneficiary;
+use App\Models\EmergencyReport;
+use App\Models\Household;
+use App\Models\Intervention;
 use App\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -51,7 +51,7 @@ class ReportController extends Controller
             ['format' => 'csv'],
         );
 
-        $filename = 'shd-report-' . now()->format('Ymd-His') . '.csv';
+        $filename = 'shd-report-'.now()->format('Ymd-His').'.csv';
         $headers = [
             'Content-Type' => 'text/csv; charset=UTF-8',
             'Content-Disposition' => 'attachment; filename="'.$filename.'"',
@@ -59,7 +59,7 @@ class ReportController extends Controller
 
         return response()->streamDownload(function () use ($request) {
             $output = fopen('php://output', 'w');
-            fputs($output, "\xEF\xBB\xBF");
+            fwrite($output, "\xEF\xBB\xBF");
             fputcsv($output, ['ID', 'Catégorie', 'Priorité', 'Statut', 'Date']);
 
             EmergencyReport::query()

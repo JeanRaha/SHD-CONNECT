@@ -4,10 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\EmergencyReport;
 use App\Models\Intervention;
+use App\Models\StatusHistory;
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
-use App\Services\AuditLogger;
 
 class InterventionController extends Controller
 {
@@ -54,6 +55,7 @@ class InterventionController extends Controller
 
         $intervention = Intervention::create([
             ...$validated,
+            'reference' => 'SHD-I-'.strtoupper(bin2hex(random_bytes(5))),
             'status' => 'pending',
             'people_assisted' => 0,
         ]);
@@ -122,6 +124,13 @@ class InterventionController extends Controller
             $intervention->emergencyReport()->update(['status' => 'resolved']);
         }
         $intervention->update($validated);
+        StatusHistory::create([
+            'subject_type' => Intervention::class,
+            'subject_id' => $intervention->id,
+            'changed_by' => $request->user()->id,
+            'from_status' => $intervention->getOriginal('status'),
+            'to_status' => $validated['status'],
+        ]);
         app(AuditLogger::class)->record(
             $request,
             'intervention.status_changed',

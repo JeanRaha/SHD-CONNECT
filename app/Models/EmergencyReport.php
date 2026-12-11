@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+
 class EmergencyReport extends Model
 {
     public const STATUSES = [
@@ -19,6 +20,7 @@ class EmergencyReport extends Model
     ];
 
     protected $fillable = [
+        'reference',
         'household_id',
         'beneficiary_id',
         'reported_by',
@@ -32,6 +34,7 @@ class EmergencyReport extends Model
         'locality',
         'location_source',
         'location_shared_at',
+        'location_precision_m',
         'reported_at',
     ];
 

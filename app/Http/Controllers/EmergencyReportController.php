@@ -4,8 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\EmergencyReport;
 use App\Models\Household;
-use Illuminate\Http\Request;
+use App\Models\StatusHistory;
 use App\Services\AuditLogger;
+use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class EmergencyReportController extends Controller
@@ -68,6 +69,7 @@ class EmergencyReportController extends Controller
 
         $report = EmergencyReport::create([
             ...$validated,
+            'reference' => 'SHD-R-'.strtoupper(bin2hex(random_bytes(5))),
             'status' => 'submitted',
             'reported_by' => $request->user()->id,
             'location_source' => $request->boolean('location_shared') ? 'voluntary' : null,
@@ -125,6 +127,13 @@ class EmergencyReportController extends Controller
             abort(422, 'Transition de statut du signalement non autorisée.');
         }
         $emergencyReport->update($validated);
+        StatusHistory::create([
+            'subject_type' => EmergencyReport::class,
+            'subject_id' => $emergencyReport->id,
+            'changed_by' => $request->user()->id,
+            'from_status' => $emergencyReport->getOriginal('status'),
+            'to_status' => $validated['status'],
+        ]);
         app(AuditLogger::class)->record(
             $request,
             'emergency_report.status_changed',
@@ -132,6 +141,7 @@ class EmergencyReportController extends Controller
             $emergencyReport->id,
             ['status' => $validated['status'], 'priority' => $validated['priority']],
         );
+
         return back()->with('success', 'Signalement mis à jour.');
     }
 

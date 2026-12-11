@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Household;
 use App\Models\FastId;
+use App\Models\Household;
 use App\Services\AuditLogger;
+use chillerlan\QRCode\QRCode;
+use chillerlan\QRCode\QROptions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -46,6 +48,7 @@ class HouseholdController extends Controller
     public function create()
     {
         $this->authorize('create', Household::class);
+
         return view('public.household.create');
     }
 
@@ -107,6 +110,7 @@ class HouseholdController extends Controller
     {
         $this->authorize('view', $household);
         $household->load(['beneficiaries', 'displacements' => fn ($query) => $query->latest()->limit(10), 'emergencyReports' => fn ($query) => $query->latest()->limit(10)]);
+
         return view('public.household.show', compact('household'));
     }
 
@@ -143,6 +147,7 @@ class HouseholdController extends Controller
             $household->id,
             ['verification_status_changed' => $oldStatus !== $household->verification_status],
         );
+
         return back()->with('success', 'Ménage mis à jour.');
     }
 
@@ -204,6 +209,22 @@ class HouseholdController extends Controller
 
         return back()->with('fast_id_token', $token)
             ->with('success', 'Fast ID généré. Conservez ce jeton : il ne sera plus affiché.');
+    }
+
+    public function fastIdQr(Request $request, Household $household)
+    {
+        $this->authorize('view', $household);
+        $token = $request->session()->pull('fast_id_token');
+        abort_unless($token, 404, 'Générez ou affichez le Fast ID avant le QR.');
+
+        $options = new QROptions([
+            'outputType' => QRCode::OUTPUT_MARKUP_SVG,
+            'eccLevel' => QRCode::ECC_L,
+            'addQuietzone' => true,
+        ]);
+        $svg = (new QRCode($options))->render($token);
+
+        return response($svg, 200, ['Content-Type' => 'image/svg+xml']);
     }
 
     public function lookupFastId(Request $request)

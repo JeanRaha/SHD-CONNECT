@@ -23,21 +23,21 @@ class HouseholdRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'reference' => ['required','string'],
+            'reference' => ['required', 'string'],
             'responsible_name' => ['required', 'string'],
-            'contact_phone' => ['nullable', 'string','max:50'],
-            'country' => ['required','string'],
+            'contact_phone' => ['nullable', 'string', 'max:50'],
+            'country' => ['required', 'string'],
             'province' => ['required', 'string'],
             'territory' => ['nullable', 'string'],
             'locality' => ['required', 'string'],
-            'current_locality' => ['required','string'],
+            'current_locality' => ['required', 'string'],
             'latitude' => ['nullable', 'numeric', 'min:0'],
             'longitude' => ['nullable', 'numeric', 'min:0'],
             'location_source' => ['nullable', 'string'],
-            'location_updated_at' => ['nullable','date'],
-            'registration_method' => ['default','string'],
-            'status' => ['default:active','string'],
-            'created_by' => ['nullable']
+            'location_updated_at' => ['nullable', 'date'],
+            'registration_method' => ['default', 'string'],
+            'status' => ['default:active', 'string'],
+            'created_by' => ['nullable'],
         ];
     }
 }

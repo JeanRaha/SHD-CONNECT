@@ -61,6 +61,7 @@ class DashboardController extends Controller
             if (! $user->isOperationalStaff()) {
                 $query->where('reported_by', $user->id);
             }
+
             return ['label' => $date->translatedFormat('M'), 'total' => $query->count()];
         });
 

@@ -17,6 +17,7 @@ class Intervention extends Model
     ];
 
     protected $fillable = [
+        'reference',
         'emergency_report_id',
         'assigned_to',
         'type',

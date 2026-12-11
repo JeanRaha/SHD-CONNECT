@@ -25,17 +25,17 @@ class BeneficiaryRequest extends FormRequest
         return [
             'household_id' => 'required',
             'user_id' => 'required',
-            'first_name'=> 'required|string|max:255',
+            'first_name' => 'required|string|max:255',
             'last_name' => 'required|max:255',
-            'date_of_birth' => ['required','date'],
+            'date_of_birth' => ['required', 'date'],
             'gender' => ['required', 'string'],
-            'relationship_to_head' => ['required','string'],
+            'relationship_to_head' => ['required', 'string'],
             'has_disability' => ['required', 'boolean'],
-            'vulnerability_notes' => ['nullable','string'],
+            'vulnerability_notes' => ['nullable', 'string'],
             'status' => ['required'],
-            'consent_recorded_at' => ['required','date'],
-            'registered_by' => ['required']
-            
+            'consent_recorded_at' => ['required', 'date'],
+            'registered_by' => ['required'],
+
         ];
     }
 }

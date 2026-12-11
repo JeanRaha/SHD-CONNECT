@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\Beneficiary;
-use App\Models\Household;
 use App\Models\FastId;
+use App\Models\Household;
 use App\Services\AuditLogger;
+use chillerlan\QRCode\QRCode;
+use chillerlan\QRCode\QROptions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -49,6 +51,7 @@ class BeneficiaryController extends Controller
             ->when(! $request->user()->isOperationalStaff(), fn ($query) => $query->where('created_by', $request->user()->id))
             ->orderBy('reference')
             ->get();
+
         return view('public.beneficiary.create', compact('households'));
     }
 
@@ -122,6 +125,7 @@ class BeneficiaryController extends Controller
             })
             ->limit(10)
             ->get();
+
         return view('public.beneficiary.show', compact('beneficiary', 'possibleDuplicates'));
     }
 
@@ -212,7 +216,23 @@ class BeneficiaryController extends Controller
             $beneficiary->id,
             ['reference' => $beneficiary->reference],
         );
+
         return back()->with('fast_id_token', $token);
+    }
+
+    public function fastIdQr(Request $request, Beneficiary $beneficiary)
+    {
+        $this->authorize('view', $beneficiary);
+        $token = $request->session()->pull('fast_id_token');
+        abort_unless($token, 404, 'Générez ou affichez le Fast ID avant le QR.');
+
+        $svg = (new QRCode(new QROptions([
+            'outputType' => QRCode::OUTPUT_MARKUP_SVG,
+            'eccLevel' => QRCode::ECC_L,
+            'addQuietzone' => true,
+        ])))->render($token);
+
+        return response($svg, 200, ['Content-Type' => 'image/svg+xml']);
     }
 
     public function lookupFastId(Request $request)
@@ -237,6 +257,7 @@ class BeneficiaryController extends Controller
             $beneficiary->id,
             ['reference' => $beneficiary->reference],
         );
+
         return redirect()->route('beneficiary.show', $beneficiary);
     }
 

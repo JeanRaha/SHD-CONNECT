@@ -47,6 +47,19 @@
                         {{ __('Intervention') }}
                     </flux:sidebar.item>
                 </flux:sidebar.group>
+                @if(auth()->user()->isOperationalStaff())
+                <flux:sidebar.group class="grid">
+                    <flux:sidebar.item icon="home" :href="route('needs.index')" :current="request()->routeIs('needs.*')" wire:navigate>{{ __('Besoins') }}</flux:sidebar.item>
+                    <flux:sidebar.item icon="home" :href="route('referrals.index')" :current="request()->routeIs('referrals.*')" wire:navigate>{{ __('Orientations') }}</flux:sidebar.item>
+                    <flux:sidebar.item icon="home" :href="route('resources.index')" :current="request()->routeIs('resources.*')" wire:navigate>{{ __('Ressources') }}</flux:sidebar.item>
+                    <flux:sidebar.item icon="home" :href="route('map.index')" :current="request()->routeIs('map.*')" wire:navigate>{{ __('Carte agrégée') }}</flux:sidebar.item>
+                </flux:sidebar.group>
+                @endif
+                @if(auth()->user()->hasRole(['organization_admin','supervisor','system_admin']))
+                <flux:sidebar.group class="grid">
+                    <flux:sidebar.item icon="building-office-2" :href="route('organizations.index')" :current="request()->routeIs('organizations.*')" wire:navigate>{{ __('Organisations') }}</flux:sidebar.item>
+                </flux:sidebar.group>
+                @endif
                 @if(auth()->user()->hasRole(['coordinator','analyst','auditor','supervisor','organization_admin','system_admin']))
                 <flux:sidebar.group class="grid">
                     <flux:sidebar.item icon="folder-git-2" :href="route('reports.index')" :current="request()->routeIs('reports.*')" wire:navigate>

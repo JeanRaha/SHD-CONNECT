@@ -23,19 +23,19 @@ class DisplacementRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'household_id' => ['required','exists:household,id'],
-            'origin_province' => ['required','string'],
-            'origin_territory' => ['required','string'],
-            'origin_locality' => ['required','string'],
-            'destination_province' => ['required','string'],
-            'destination_territory' => ['required','string'],
-            'destination_locality' => ['required','string'],
-            'displacement_date' => ['required','date'],
-            'people_affected' => ['required','int'],
-            'status' => ['required','string','max:255'],
-            'priority_needs' => ['required','string'],
-            'reason' => ['required','string'],
-            'reported_by' => ['required']
+            'household_id' => ['required', 'exists:household,id'],
+            'origin_province' => ['required', 'string'],
+            'origin_territory' => ['required', 'string'],
+            'origin_locality' => ['required', 'string'],
+            'destination_province' => ['required', 'string'],
+            'destination_territory' => ['required', 'string'],
+            'destination_locality' => ['required', 'string'],
+            'displacement_date' => ['required', 'date'],
+            'people_affected' => ['required', 'int'],
+            'status' => ['required', 'string', 'max:255'],
+            'priority_needs' => ['required', 'string'],
+            'reason' => ['required', 'string'],
+            'reported_by' => ['required'],
         ];
     }
 }

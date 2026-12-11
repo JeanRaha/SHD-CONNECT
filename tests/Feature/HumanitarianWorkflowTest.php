@@ -2,14 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\Beneficiary;
 use App\Models\EmergencyReport;
 use App\Models\Household;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use App\Models\Beneficiary;
-use App\Models\FastId;
 use Tests\TestCase;
 
 class HumanitarianWorkflowTest extends TestCase

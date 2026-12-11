@@ -32,6 +32,7 @@
             </form>
             @if(session('fast_id_token'))
                 <div class="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Jeton unique : <span class="font-mono font-bold">{{ session('fast_id_token') }}</span></div>
+                <img src="{{ route('household.fast-id.qr',$household) }}" alt="QR Fast ID opaque" class="mt-3 h-44 w-44 rounded-lg border border-zinc-200 bg-white p-2">
             @endif
         </div>
         @endcan

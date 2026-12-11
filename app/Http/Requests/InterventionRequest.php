@@ -27,13 +27,13 @@ class InterventionRequest extends FormRequest
             'assigned_to' => ['required', 'exists:assignedAgent,id'],
             'type' => ['required', 'string', 'max:50'],
             'title' => ['required', 'string', 'max:150'],
-            'description' => ['nullable','text'],
+            'description' => ['nullable', 'text'],
             'resources_provided' => ['nullable'],
             'status' => ['default'],
             'people_assisted' => ['default'],
             'started_at' => ['nullable', 'date'],
             'completed_at' => ['nullable', 'date'],
-            'outcome' => ['nullable']
+            'outcome' => ['nullable'],
         ];
     }
 }
